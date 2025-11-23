@@ -4,9 +4,13 @@ export const light = {
   bodyRgba: '253, 253, 254',
   textRgba: '3, 12, 48',
 
-  grey: '#eef2f9', // A very light blue/grey for backgrounds
+  grey: '#eef2f9', 
   accent: '#3B5689', // Medium Blue
   accentRgba: '59, 86, 137',
+
+  // --- TYPOGRAPHY ---
+  fontHeading: "'Orbitron', sans-serif",
+  fontBody: "'Share Tech Mono', monospace",
 
   fontxs: '0.75em',
   fontsm: '0.875em',
@@ -26,9 +30,13 @@ export const dark = {
   bodyRgba: '3, 8, 40',
   textRgba: '253, 253, 254',
 
-  grey: '#1B2A51', // Dark Blue (e.g., for Shop background)
+  grey: '#1B2A51', 
   accent: '#3B5689', // Medium Blue
   accentRgba: '59, 86, 137',
+
+  // --- TYPOGRAPHY ---
+  fontHeading: "'Orbitron', sans-serif",
+  fontBody: "'Share Tech Mono', monospace",
 
   fontxs: '0.75em',
   fontsm: '0.875em',
@@ -41,4 +49,3 @@ export const dark = {
 
   navHeight: '5rem',
 };
-

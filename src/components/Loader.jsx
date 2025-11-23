@@ -8,9 +8,13 @@ const Container = styled(motion.div)`
   left: 0;
   right: 0;
   bottom: 0;
-touch-action: none;
-overflow: hidden;
-  width: 100vw;
+  touch-action: none;
+  overflow: hidden;
+  
+  /* CHANGE THIS */
+  /* width: 100vw; <-- Old Problematic Code */
+  width: 100%;  /* <-- New Fixed Code */
+  
   height: 100vh;
 
   z-index: 6;
@@ -20,7 +24,7 @@ overflow: hidden;
   justify-content: center;
   align-items: center;
 
-  background-color: black;
+  background-color: #030828;
 
   width: 100%;
 
@@ -32,14 +36,15 @@ overflow: hidden;
 
   svg {
     width: 10vw;
-
     height: auto;
     overflow: visible;
     stroke-linejoin: round;
     stroke-linecap: round;
+    
     g {
       path {
-        stroke: #fff;
+        stroke: #fff; /* This ensures your shield is white on the black background */
+        stroke-width: 2; /* Adjusted for visibility */
       }
     }
   }
@@ -53,25 +58,22 @@ const pathVariants = {
   visible: {
     opacity: 1,
     pathLength: 1,
-
     transition: {
       duration: 2,
-      // yoyo: Infinity,
       ease: 'easeInOut',
     },
   },
 };
+
 const textVariants = {
   hidden: {
     opacity: 0,
   },
   visible: {
     opacity: 1,
-
     transition: {
       duration: 1,
       yoyo: Infinity,
-
       ease: 'easeInOut',
     },
   },
@@ -84,7 +86,6 @@ const Text = styled(motion.span)`
 
   @media (max-width: 48em) {
     font-size: ${(props) => props.theme.fontlg};
-
   }
 `;
 
@@ -95,26 +96,32 @@ const Loader = () => {
       exit={{ y: '100%', opacity: 0 }}
       transition={{ duration: 2 }}
     >
-      {/* <img src={star} alt="Wibe Fashion" /> */}
       <svg
         xmlns="http://www.w3.org/2000/svg"
-        enableBackground="new 0 0 24 24"
-        height="48px"
-        viewBox="0 0 24 24"
-        width="48px"
+        viewBox="0 0 210 297" 
+        width="100%"
+        height="100%"
         fill="none"
       >
         <g>
+          {/* Outer Shield Path */}
           <motion.path
             variants={pathVariants}
             initial="hidden"
             animate="visible"
-            d="M12,17.27L18.18,21l-1.64-7.03L22,9.24l-7.19-0.61L12,2L9.19,8.63L2,9.24l5.46,4.73L5.82,21L12,17.27z"
+            d="M 18.442432,100.66494 C 80.372901,67.094811 121.16622,70.074886 185.19276,95.285897 183.63817,156.91997 158.59835,209.09585 104.50711,240.90426 62.917579,214.38327 26.153436,180.7903 18.442432,100.66494 Z"
+          />
+          {/* Inner Shield Path */}
+          <motion.path
+            variants={pathVariants}
+            initial="hidden"
+            animate="visible"
+            d="m 69.010384,128.41071 c 24.639424,-13.35608 40.869296,-12.17044 66.342656,-2.14008 -0.61851,24.5215 -10.58076,45.28001 -32.10129,57.93518 -16.546651,-10.55154 -31.173495,-23.91672 -34.241366,-55.7951 z"
           />
         </g>
       </svg>
       <Text variants={textVariants} initial="hidden" animate="visible">
-        Wibe Studio
+        SecOps Club
       </Text>
     </Container>
   );

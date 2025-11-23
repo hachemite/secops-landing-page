@@ -20,14 +20,15 @@ const Container = styled.div`
 
   svg {
     width: 4rem;
-
     height: auto;
     overflow: visible;
     stroke-linejoin: round;
     stroke-linecap: round;
+    
     g {
       path {
-        stroke: #fff;
+        stroke: ${(props) => props.theme.text}; /* Adapts to theme (dark/light) */
+        stroke-width: 2;
       }
     }
   }
@@ -46,10 +47,9 @@ const pathVariants = {
   visible: {
     opacity: 1,
     pathLength: 1,
-
     transition: {
       duration: 2,
-      delay: 3, // 0
+      delay: 3,
       ease: 'easeInOut',
     },
   },
@@ -62,10 +62,9 @@ const textVariants = {
   visible: {
     opacity: 1,
     x: -5,
-
     transition: {
       duration: 2,
-      delay: 5, // 2
+      delay: 5,
       ease: 'easeInOut',
     },
   },
@@ -75,13 +74,11 @@ const Logo = () => {
   return (
     <Container>
       <Link to="/">
-        {/* <img src={star} alt="Wibe Fashion" /> */}
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          enableBackground="new 0 0 24 24"
-          height="48px"
-          viewBox="0 0 24 24"
+          viewBox="0 0 210 297"
           width="48px"
+          height="48px"
           fill="none"
         >
           <g>
@@ -89,13 +86,19 @@ const Logo = () => {
               variants={pathVariants}
               initial="hidden"
               animate="visible"
-              d="M12,17.27L18.18,21l-1.64-7.03L22,9.24l-7.19-0.61L12,2L9.19,8.63L2,9.24l5.46,4.73L5.82,21L12,17.27z"
+              d="M 18.442432,100.66494 C 80.372901,67.094811 121.16622,70.074886 185.19276,95.285897 183.63817,156.91997 158.59835,209.09585 104.50711,240.90426 62.917579,214.38327 26.153436,180.7903 18.442432,100.66494 Z"
+            />
+            <motion.path
+              variants={pathVariants}
+              initial="hidden"
+              animate="visible"
+              d="m 69.010384,128.41071 c 24.639424,-13.35608 40.869296,-12.17044 66.342656,-2.14008 -0.61851,24.5215 -10.58076,45.28001 -32.10129,57.93518 -16.546651,-10.55154 -31.173495,-23.91672 -34.241366,-55.7951 z"
             />
           </g>
         </svg>
 
         <Text variants={textVariants} initial="hidden" animate="visible">
-          Wibe Studio
+          SecOps Club
         </Text>
       </Link>
     </Container>

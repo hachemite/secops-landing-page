@@ -1,18 +1,21 @@
-import React from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import styled from "styled-components";
 
-import img1 from "../assets/Images/1.webp";
-import img2 from "../assets/Images/2.webp";
-import img3 from "../assets/Images/3.webp";
+import aboutImg1 from "../assets/Images/About_us_images/1.webp";
+import aboutImg2 from "../assets/Images/About_us_images/2.webp";
+import aboutImg3 from "../assets/Images/About_us_images/3.webp";
+import aboutImg4 from "../assets/Images/About_us_images/4.webp";
+import aboutImg5 from "../assets/Images/About_us_images/5.webp";
+
+const IMAGE_POOL = [aboutImg1, aboutImg2, aboutImg3, aboutImg4, aboutImg5];
 
 const Section = styled.section`
   min-height: 100vh;
   width: 80vw;
   margin: 0 auto;
-
   position: relative;
-
   display: flex;
+
   @media (max-width: 48em) {
     width: 90vw;
   }
@@ -20,8 +23,6 @@ const Section = styled.section`
   @media (max-width: 30em) {
     width: 100vw;
   }
-  /* justify-content: center;
-  align-items: center; */
 `;
 
 const Left = styled.div`
@@ -34,23 +35,22 @@ const Left = styled.div`
 
   @media (max-width: 64em) {
     width: 80%;
-
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%) !important;
     margin: 0 auto;
-
     padding: 2rem;
     font-weight: 600;
-
     backdrop-filter: blur(2px);
     background-color: ${(props) => `rgba(${props.theme.textRgba},0.4)`};
     border-radius: 20px;
   }
+
   @media (max-width: 48em) {
     font-size: ${(props) => props.theme.fontmd};
   }
+
   @media (max-width: 30em) {
     font-size: ${(props) => props.theme.fontsm};
     padding: 2rem;
@@ -58,37 +58,99 @@ const Left = styled.div`
   }
 `;
 
-const Right = styled.div`
-  width: 50%;
+const ImageWrapper = styled.div`
   position: relative;
-  /* min-height: 100vh; */
+  overflow: hidden;
+  
+  /* Glitch layers - visible by default */
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url(${(props) => props.imgSrc});
+    background-size: cover;
+    background-position: center;
+    mix-blend-mode: screen;
+    opacity: 0.8;
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), 
+                opacity 0.3s ease;
+    will-change: transform, opacity;
+  }
 
+  /* Cyan layer shifted */
+  &::before {
+    filter: hue-rotate(90deg);
+    transform: translate(4px, -2px);
+  }
+
+  /* Magenta layer shifted */
+  &::after {
+    filter: hue-rotate(-90deg);
+    transform: translate(-4px, 2px);
+  }
+
+  /* Base image slightly dimmed by default */
   img {
     width: 100%;
     height: auto;
+    display: block;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+    will-change: opacity;
   }
 
+  /* On hover: reset to normal state */
+  &:hover {
+    img {
+      opacity: 1;
+    }
+
+    &::before,
+    &::after {
+      transform: translate(0, 0);
+      opacity: 0;
+    }
+  }
+`;
+
+const Right = styled.div`
+  width: 50%;
+  position: relative;
+
+  ${ImageWrapper} {
+    width: 100%;
+    height: auto;
+  }
+  
   .small-img-1 {
     width: 40%;
     position: absolute;
     right: 95%;
     bottom: 10%;
   }
+
   .small-img-2 {
     width: 40%;
     position: absolute;
     left: 80%;
     top: 30%;
   }
+
   @media (max-width: 64em) {
     width: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
-    img {
+
+    ${ImageWrapper}:not(.small-img-1):not(.small-img-2) {
       width: 100%;
       height: 100vh;
-      object-fit: cover;
+      
+      img {
+        object-fit: cover;
+        height: 100%;
+      }
     }
 
     .small-img-1 {
@@ -97,10 +159,10 @@ const Right = styled.div`
       left: 5%;
       bottom: 10%;
     }
+
     .small-img-2 {
       width: 30%;
       height: auto;
-
       position: absolute;
       left: 60%;
       bottom: 20%;
@@ -110,30 +172,40 @@ const Right = styled.div`
 
 const Title = styled.h1`
   font-size: ${(props) => props.theme.fontBig};
-  font-family: "Kaushan Script";
-  font-weight: 300;
-  /* text-transform: capitalize; */
-
+  font-family: "Share Tech Mono", monospace;
+  font-weight: 400;
   position: absolute;
   top: 1rem;
   left: 5%;
   z-index: 5;
-
-  span {
-    display: inline-block;
-  }
 
   @media (max-width: 64em) {
     font-size: ${(props) => `calc(${props.theme.fontBig} - 5vw)`};
     top: 0;
     left: 0%;
   }
+
   @media (max-width: 48em) {
     font-size: ${(props) => props.theme.fontxxxl};
   }
 `;
 
+const getRandomImages = (count, pool) => {
+  const shuffled = [...pool].sort(() => Math.random() - 0.5);
+  return shuffled.slice(0, count);
+};
+
 const About = () => {
+  const [images, setImages] = useState(() => 
+    getRandomImages(3, IMAGE_POOL)
+  );
+
+  useEffect(() => {
+    setImages(getRandomImages(3, IMAGE_POOL));
+  }, []);
+
+  const [img1, img2, img3] = images;
+
   return (
     <Section id="fixed-target" className="about">
       <Title
@@ -144,42 +216,34 @@ const About = () => {
         About Us
       </Title>
       <Left data-scroll data-scroll-sticky data-scroll-target="#fixed-target">
-        We&apos;re fashion studio based in california. We create unique designs
-        that will blow your mind. We also design unique jewellary pieces.
-        Fashion is an ART that can not be grasped by everyone.
-        <br />
-        <br />
-        We are very dedicated to making our products. We offer unique and
-        creative products to a wide range of people. We have a variety of
-        styles, but for most people, all of the options are in the box. We
-        specialize in making things that make you happy.
-        <br />
-        <br />
-        We strive to build on our vision. As a fashion label, we do our best to
-        create amazing experiences for all people. We are always looking to make
-        something that is easy for everyone.
+        A club in the national school of applied sciences in Fez, founded to
+        develop students' skills and knowledge about security through practical
+        workshops, competitions, courses, and conferences provided by security
+        experts.
       </Left>
 
       <Right>
-        <img width="400" height="600" src={img1} alt="About Us" />
-        <img
-          width="400"
-          height="600"
+        <ImageWrapper imgSrc={img1}>
+          <img width="400" height="600" src={img1} alt="About Us" />
+        </ImageWrapper>
+
+        <ImageWrapper
           className="small-img-1"
-          src={img2}
-          alt="About Us"
           data-scroll
           data-scroll-speed="5"
-        />
-        <img
-          width="400"
-          height="600"
+          imgSrc={img2}
+        >
+          <img width="400" height="600" src={img2} alt="About Us" />
+        </ImageWrapper>
+
+        <ImageWrapper
           className="small-img-2"
-          src={img3}
-          alt="About Us"
           data-scroll
           data-scroll-speed="-2"
-        />
+          imgSrc={img3}
+        >
+          <img width="400" height="600" src={img3} alt="About Us" />
+        </ImageWrapper>
       </Right>
     </Section>
   );

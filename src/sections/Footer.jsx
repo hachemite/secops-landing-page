@@ -159,12 +159,12 @@ const Footer = () => {
           </li>
 
           <li>
-            <a href="https://www.instagram.com/secops_ensaf/" target={"_blank"} rel="noreferrer">
+            <a href="https://www.instagram.com/sec_ops.club/" target={"_blank"} rel="noreferrer">
               instagram
             </a>
           </li>
           <li>
-            <a href="https://www.linkedin.com/company/secops-club/" target={"_blank"} rel="noreferrer">
+            <a href="https://www.linkedin.com/company/secops-ensaf/" target={"_blank"} rel="noreferrer">
               linkedin
             </a>
           </li>
@@ -175,7 +175,7 @@ const Footer = () => {
             data-scroll-speed="2"
             data-scroll-direction="horizontal"
           >
-            © {new Date().getFullYear()}. All Rights Reserved.
+            © {new Date().getFullYear()}. All Rights Reserved to SecOps Club ensa Fes.
           </span>
           <span
             data-scroll

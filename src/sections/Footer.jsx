@@ -3,23 +3,18 @@ import React from "react";
 import { useLocomotiveScroll } from "react-locomotive-scroll";
 import styled from "styled-components";
 
-import Logo from "../assets/Svgs/star_white_48dp.svg";
+import Logo from "../assets/Svgs/transparentlogo_white.svg";
 
 const Section = styled.section`
   min-height: 100vh;
   width: 100%;
-  /* margin: 5rem auto; */
-
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   overflow-x: hidden;
-
-
   background-color: ${(props) => props.theme.body};
   color: ${(props) => props.theme.text};
-
   position: relative;
 `;
 
@@ -35,9 +30,7 @@ const LogoContainer = styled.div`
   }
 
   h3 {
-    font-family: "Kaushan Script";
     font-size: ${(props) => props.theme.fontxxl};
-
     @media (max-width: 48em) {
       font-size: ${(props) => props.theme.fontxl};
     }
@@ -46,7 +39,6 @@ const LogoContainer = styled.div`
 
 const FooterComponent = styled(motion.footer)`
   width: 80vw;
-
   @media (max-width: 48em) {
     width: 90vw;
   }
@@ -88,7 +80,6 @@ const Bottom = styled.div`
   padding: 0.5rem 0;
   margin: 0 4rem;
   font-size: ${(props) => props.theme.fontlg};
-
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -115,12 +106,13 @@ const Footer = () => {
 
   const handleScroll = (id) => {
     let elem = document.querySelector(id);
-    // console.log(elem);
-    scroll.scrollTo(elem, {
-      offset: "-100",
-      duration: "2000",
-      easing: [0.25, 0.0, 0.35, 1.0],
-    });
+    if (elem) {
+      scroll.scrollTo(elem, {
+        offset: "-100",
+        duration: "2000",
+        easing: [0.25, 0.0, 0.35, 1.0],
+      });
+    }
   };
 
   return (
@@ -130,12 +122,12 @@ const Footer = () => {
           width="300"
           height="300"
           src={Logo}
-          alt="Wibe"
+          alt="Secops Club"
           data-scroll
           data-scroll-speed="2"
         />
         <h3 data-scroll data-scroll-speed="-1">
-          Wibe Studio
+          Secops Ensaf CLUB
         </h3>
       </LogoContainer>
       <FooterComponent
@@ -153,20 +145,27 @@ const Footer = () => {
           <li aria-hidden="true" onClick={() => handleScroll(".about")}>
             about
           </li>
-          <li aria-hidden="true" onClick={() => handleScroll("#shop")}>
-            shop
+          {/* UPDATED: Shop -> Team */}
+          <li aria-hidden="true" onClick={() => handleScroll("#team")}>
+            team
           </li>
-          <li aria-hidden="true" onClick={() => handleScroll(".new-arrival")}>
-            new arrival
+          {/* UPDATED: New Arrival -> Activities */}
+          <li aria-hidden="true" onClick={() => handleScroll("#activities")}>
+            activities
           </li>
+           {/* ADDED: Contact */}
+           <li aria-hidden="true" onClick={() => handleScroll("#contact")}>
+            contact
+          </li>
+
           <li>
-            <a href="https://google.com" target={"_blank"} rel="noreferrer">
-              look book
+            <a href="https://www.instagram.com/secops_ensaf/" target={"_blank"} rel="noreferrer">
+              instagram
             </a>
           </li>
           <li>
-            <a href="https://google.com" target={"_blank"} rel="noreferrer">
-              reviews
+            <a href="https://www.linkedin.com/company/secops-club/" target={"_blank"} rel="noreferrer">
+              linkedin
             </a>
           </li>
         </ul>
@@ -176,20 +175,20 @@ const Footer = () => {
             data-scroll-speed="2"
             data-scroll-direction="horizontal"
           >
-            &copy; 2022. All Rights Reserved.
+            © {new Date().getFullYear()}. All Rights Reserved.
           </span>
           <span
             data-scroll
             data-scroll-speed="-2"
             data-scroll-direction="horizontal"
           >
-            Made with &hearts; by{" "}
+            Made with ♥ by{" "}
             <a
-              href="http://devdreaming.com"
+              href="https://www.linkedin.com/in/hachem-squalli-elhoussaini-2a7957250/"
               target={"_blank"}
               rel="dofollow noreferrer"
             >
-              CodeBucks
+              Hachem Squalli Elhoussaini
             </a>
           </span>
         </Bottom>

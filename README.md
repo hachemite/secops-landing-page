@@ -81,7 +81,3 @@ docker run -p 80:80 my-app-prod
 - `frontend/Dockerfile` → Immutable multi‑stage production build.  
 
 ---
-
-👉 This version keeps the **SecOps narrative** but trims redundancy, adds clear headings, and makes commands copy‑paste friendly.  
-
-Would you like me to also add a **“Testing Matrix” table** (Dev vs Prod vs Local Gateway) so contributors can instantly see which file/config applies in each environment?

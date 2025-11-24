@@ -4,37 +4,45 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import styled from "styled-components";
 
+import mariam from "../assets/Images/MARIAM.webp";
+import houda from "../assets/Images/HOUDA.webp";
+import omar from "../assets/Images/OMAR.webp";
+import hachem from "../assets/Images/HACHEM.jpg";
+import zakaria from "../assets/Images/ZAKARIA.jpg";
+
 // --- DATA ---
-const images = [
-  "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=400&h=600&fit=crop",
-  "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&h=600&fit=crop",
-  "https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?w=400&h=600&fit=crop",
-  "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400&h=600&fit=crop",
-  "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=400&h=600&fit=crop",
-];
+const images = [mariam, houda, omar, hachem, zakaria];
 
 const titles = [
-  "Sweatshirts",
-  "Ethnic Wear",
-  "Man Basics",
-  "Tops",
-  "Blazers",
+  "Mariam Daoudi.",
+  "Houda Belouti.",
+  "Omar .",
+  "Hachem Squalli ELhoussaini.",
+  "Zakaria Ouadifi.",
 ];
 
 const altTitles = [
-  "Street_V.01",
-  "Tradition_X",
-  "Core_Sys",
-  "Upper_Lyr",
-  "Corp_Armor",
+  "EXIT8",
+  "?????",
+  "Aatrox",
+  "HAZZINE_SAID",
+  "ZAIKOS",
+];
+
+const professions = [
+  "Club President",
+  "Secretary General",
+  "Vice President",
+  "Technical Lead",
+  "Training Lead",
 ];
 
 const productLinks = [
-  "https://google.com",
-  "https://apple.com",
-  "https://amazon.com",
-  "https://meta.com",
-  "https://netflix.com",
+  "https://linkedin.com",
+  "https://linkedin.com",
+  "https://linkedin.com",
+  "https://linkedin.com",
+  "https://linkedin.com",
 ];
 
 // --- STYLES ---
@@ -49,14 +57,16 @@ const Section = styled(motion.section)`
   justify-content: flex-start;
   align-items: flex-start;
   position: relative;
+  background-color: #3B5689; 
 `;
 
 const MainTitle = styled.h1`
   font-size: 3rem;
-  font-family: "Kaushan Script", cursive;
-  font-weight: 300;
-  color: #000;
-  text-shadow: 1px 1px 1px #fff;
+  font-family: "Orbitron", sans-serif;
+  font-weight: 700;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 2px;
   position: absolute;
   top: 1rem;
   left: 5%;
@@ -68,8 +78,8 @@ const MainTitle = styled.h1`
 
 const Left = styled.div`
   width: 35%;
-  background-color: #fff;
-  color: #000;
+  background-color: rgba(3, 8, 40, 0.3); 
+  color: #fff;
   min-height: 100vh;
   z-index: 10;
   position: fixed;
@@ -77,11 +87,15 @@ const Left = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
+  
   p {
-    font-size: 1.2rem;
-    font-weight: 300;
+    font-size: 1.1rem;
+    font-family: "Share Tech Mono", monospace;
+    font-weight: 400;
     width: 80%;
     margin: 0 auto;
+    line-height: 1.6;
+    opacity: 0.9;
   }
   @media (max-width: 48em) {
     width: 40%;
@@ -93,68 +107,81 @@ const Right = styled.div`
   position: absolute;
   left: 35%;
   padding-left: 30%;
-  background-color: #f5f5f5;
   min-height: 100vh;
   display: flex;
   justify-content: flex-start;
   align-items: center;
 `;
 
-// INVISIBLE SCANNER (Logic Only)
 const Scanner = styled.div`
   position: fixed;
-  right: 35%;
+  right: 50%;
   top: 50%;
   transform: translateY(-50%);
   width: 2px;
   height: 650px;
   z-index: 100;
   pointer-events: none;
-  background: transparent; /* Made transparent as requested */
+  background: transparent;
   opacity: 0; 
 `;
 
 const Item = styled(motion.div)`
-  display: inline-block;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   width: 20rem;
   margin-right: 6rem;
   position: relative;
   @media (max-width: 48em) { width: 15rem; }
 `;
 
-// TEXT SCRAMBLER STYLES
 const TitleWrapper = styled.div`
   text-align: center;
   margin-top: 1rem;
   cursor: pointer;
   min-height: 40px;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
 `;
 
-const StyledText = styled.h1`
-  font-weight: 500;
-  color: #000;
+const StyledText = styled.h2`
+  font-weight: 700;
+  font-family: "Orbitron", sans-serif;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
   transition: all 0.3s ease;
-  
+  font-size: 1.5rem;
+   
   &.alt-mode {
-    font-family: "Courier New", monospace;
-    font-size: 0.9rem; /* Smaller as requested */
-    font-weight: bold;
+    font-family: "Share Tech Mono", monospace;
+    font-size: 1.5rem;
+    color: #eef2f9;
     letter-spacing: 2px;
-    color: #333;
   }
+`;
+
+const Subtitle = styled.span`
+  font-family: "Share Tech Mono", monospace;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 `;
 
 const ImageWrapper = styled.div`
   position: relative;
   width: 100%;
-  height: 600px;
+  height: 500px; 
   overflow: hidden;
-  cursor: pointer; /* Shows clickable */
-  border-radius: 15px;
+  cursor: pointer;
+  border-radius: 5px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  background-color: #000;
 `;
 
 const NormalImage = styled.img`
@@ -181,12 +208,12 @@ const AsciiOverlay = styled.pre`
   height: 100%;
   margin: 0;
   padding: 0;
-  font-family: "Courier New", monospace;
-  font-size: 10px; /* Increased slightly for density */
+  font-family: "Share Tech Mono", monospace;
+  font-size: 10px;
   line-height: 10px;
   font-weight: bold;
-  color: rgba(0, 255, 255, 0.95);
-  background: #111; /* Solid dark background behind glitch */
+  color: #fff;
+  background: #030C30;
   overflow: hidden;
   white-space: pre;
   clip-path: ${props => props.$clipPath || 'inset(0 100% 0 0)'};
@@ -197,35 +224,69 @@ const AsciiOverlay = styled.pre`
   letter-spacing: 0px;
 `;
 
-// --- LOGIC HELPERS ---
-
-// Improved Randomizer
-const generateAsciiArt = (width, height, seed) => {
-  const chars = "█▓▒░@#%*+=:-. ";
-  const glitchChars = "X01$"; // Add some "tech" noise
-  let result = "";
-  // Density calculation
+// --- NEW GENERATION LOGIC ---
+// This function now switches algorithms based on the 'index' of the team member
+const generateAsciiArt = (width, height, index) => {
   const rows = Math.floor(height / 10);
   const cols = Math.floor(width / 6); 
+  let result = "";
+
+  // Define different character sets
+  const densityChars = "█▓▒░:. ";
+  const techChars = "0110101";
+  const matrixChars = "ﾊﾐﾋｰｳｼﾅﾓﾆｻﾜﾂｵﾘｱﾎﾃﾏｹﾒｴｶｷﾑﾕﾗｾﾈｽﾀﾇﾍ";
+  const circuitChars = "|/-\\";
 
   for (let i = 0; i < rows; i++) {
     for (let j = 0; j < cols; j++) {
-      // Use seed to make every image pattern unique
-      const noise = Math.random() * seed; 
+      let char = " ";
       
-      // Create wavy pattern
-      const density = Math.sin(i * 0.15 + noise) * Math.cos(j * 0.1 + noise);
-      
-      let char;
-      if (Math.random() > 0.98) {
-         char = glitchChars[Math.floor(Math.random() * glitchChars.length)];
-      } else if (density > 0.6) {
-        char = chars[Math.floor(Math.random() * 3)]; // Heavy
-      } else if (density > 0.2) {
-        char = chars[Math.floor(Math.random() * 5) + 3]; // Medium
-      } else {
-        char = chars[Math.floor(Math.random() * 6) + 8]; // Light
+      // --- PATTERN 1: MARIAM (Classic Sine Waves) ---
+      if (index === 0) {
+        const noise = Math.random() * 0.5;
+        const val = Math.sin(i * 0.1 + noise) * Math.cos(j * 0.1 + noise);
+        char = val > 0.5 ? "█" : (val > 0.2 ? "▒" : ".");
       }
+      
+      // --- PATTERN 2: HOUDA (Matrix Rain - Vertical Lines) ---
+      else if (index === 1) {
+        // Random start points for "rain"
+        if (Math.random() > 0.92) {
+            char = matrixChars[Math.floor(Math.random() * matrixChars.length)];
+        } else if (j % 5 === 0 && Math.random() > 0.8) {
+            char = "│";
+        } else {
+            char = " ";
+        }
+      }
+
+      // --- PATTERN 3: OMAR (Heavy Block Noise / Glitch) ---
+      else if (index === 2) {
+        const blocky = Math.tan(i * j * 0.01);
+        if (blocky > 1.5) char = "█";
+        else if (blocky > 0.5) char = "▓";
+        else if (Math.random() > 0.9) char = "░";
+      }
+
+      // --- PATTERN 4: HACHEM (Circuit / Binary / Tech) ---
+      else if (index === 3) {
+         if ((i + j) % 4 === 0) {
+             char = techChars[Math.floor(Math.random() * techChars.length)];
+         } else if (Math.random() > 0.95) {
+             char = "+";
+         } else {
+             char = " ";
+         }
+      }
+
+      // --- PATTERN 5: ZAKARIA (High Frequency Static) ---
+      else {
+        const staticNoise = Math.random();
+        if (staticNoise > 0.8) char = densityChars[Math.floor(Math.random() * 3)];
+        else if (staticNoise > 0.6) char = ".";
+        else char = " ";
+      }
+
       result += char;
     }
     result += "\n";
@@ -233,8 +294,7 @@ const generateAsciiArt = (width, height, seed) => {
   return result;
 };
 
-// Scramble Text Component
-const ScrambleText = ({ text, altText }) => {
+const ScrambleText = ({ text, altText, profession }) => {
   const [display, setDisplay] = useState(text);
   const [isHovered, setIsHovered] = useState(false);
   const intervalRef = useRef(null);
@@ -261,7 +321,7 @@ const ScrambleText = ({ text, altText }) => {
       if (iteration >= altText.length) {
         clearInterval(intervalRef.current);
       }
-      iteration += 1 / 2; // Speed of resolve
+      iteration += 1 / 2; 
     }, 30);
   };
 
@@ -276,20 +336,21 @@ const ScrambleText = ({ text, altText }) => {
       <StyledText className={isHovered ? "alt-mode" : ""}>
         {display}
       </StyledText>
+      <Subtitle>{profession}</Subtitle>
     </TitleWrapper>
   );
 };
 
 // --- MAIN COMPONENT ---
 
-const Product = ({ img, title, altTitle, url, index }) => {
+const Product = ({ img, title, altTitle, profession, url, index }) => {
   const itemRef = useRef(null);
   const [clipData, setClipData] = useState({ normal: 'inset(0 0 0 0)', ascii: 'inset(0 100% 0 0)' });
   const [asciiArt, setAsciiArt] = useState("");
 
-  // Generate unique ASCII art for this specific product using index as seed
   useEffect(() => {
-    setAsciiArt(generateAsciiArt(350, 600, index * 50));
+    // Pass the actual index (0, 1, 2...) instead of a random seed
+    setAsciiArt(generateAsciiArt(350, 600, index));
   }, [index]);
 
   useEffect(() => {
@@ -297,29 +358,18 @@ const Product = ({ img, title, altTitle, url, index }) => {
       if (!itemRef.current) return;
 
       const rect = itemRef.current.getBoundingClientRect();
-      const leftSideWidth = window.innerWidth * 0.55; // Keep this logic to trigger the swap
-      
-      // Logic variables
-      const scannerX = leftSideWidth;
-      const scannerWidth = 0; // Treated as a thin line now
+      const scannerX = window.innerWidth * 0.347; 
       
       const cardLeft = rect.left;
       const cardWidth = rect.width;
       
-      // Calculate intersection relative to the card
-      // If card is crossing the "invisible line"
       const relativeX = scannerX - cardLeft;
       
-      // Calculate percentages
       let percentage = (relativeX / cardWidth) * 100;
 
-      // Clamp values
       if (percentage < 0) percentage = 0;
       if (percentage > 100) percentage = 100;
 
-      // Apply Insets
-      // Normal Image: reveal from right
-      // Ascii Image: reveal from left
       setClipData({
         normal: `inset(0 0 0 ${percentage}%)`,
         ascii: `inset(0 ${100 - percentage}% 0 0)`
@@ -347,7 +397,7 @@ const Product = ({ img, title, altTitle, url, index }) => {
         <AsciiOverlay $clipPath={clipData.ascii}>{asciiArt}</AsciiOverlay>
       </ImageWrapper>
       
-      <ScrambleText text={title} altText={altTitle} />
+      <ScrambleText text={title} altText={altTitle} profession={profession} />
     </Item>
   );
 };
@@ -369,7 +419,7 @@ const Shop = () => {
           trigger: element,
           start: "top top",
           end: `${pinWrapWidth} bottom`,
-          scroller: ".App", // Ensure this class exists in your main App wrapper
+          scroller: ".App", 
           scrub: 1,
           pin: true,
         },
@@ -398,20 +448,20 @@ const Shop = () => {
   }, []);
 
   return (
-    <Section ref={ref} id="shop">
+    <Section ref={ref} id="team">
       <MainTitle data-scroll data-scroll-speed="-1">
-        New Collection
+        Core Team
       </MainTitle>
       
-      {/* Invisible Scanner Logic Marker */}
       <Scanner />
       
       <Left>
         <p>
-          The brand new collection is currently being developed in USA. We
-          create our products using best quality material.
+          Meet the minds behind the operation. 
+          <br /><br />
+          Our members are specialists in various fields of cybersecurity, from cryptography to network defense.
           <br /> <br />
-          Click on any item to view details on our partner stores.
+          Hover over a member to reveal their system alias.
         </p>
       </Left>
       
@@ -423,6 +473,7 @@ const Shop = () => {
             img={img} 
             title={titles[index]} 
             altTitle={altTitles[index]}
+            profession={professions[index]}
             url={productLinks[index]}
           />
         ))}

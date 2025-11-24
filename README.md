@@ -1,88 +1,87 @@
-🛡️ Project Frontend (SecOps Edition)
+# 🛡️ Project Frontend (SecOps Edition)
 
-Welcome to the frontend repository. This project has been fully containerized to ensure absolute consistency across development, testing, and production environments. By moving to a Docker-based workflow, we eliminate the classic "works on my machine" class of bugs and enforce a strict boundary between our application logic and the underlying infrastructure.
+Welcome to the **frontend repository**.  
+This project is fully containerized to guarantee consistency across **development, testing, and production**. By adopting a Docker‑based workflow, we eliminate the classic *“works on my machine”* bugs and enforce a strict boundary between application logic and infrastructure.
 
-🐳 Infrastructure & Docker Setup
+---
 
-We utilize a dual-Dockerfile strategy to strictly separate the Development Experience (DX) from Production Reality. This allows us to optimize for developer agility while simultaneously hardening our production artifacts.
+## 🐳 Infrastructure & Docker Setup
 
-1. Why two Dockerfiles?
+We use a **dual‑Dockerfile strategy** to separate the **Development Experience (DX)** from **Production Reality**.  
+This balances developer agility with hardened, secure production artifacts.
 
-Dockerfile.dev (The Development Environment):
+### 1. Why Two Dockerfiles?
 
-Goal: Optimization for Speed of Coding and rapid iteration.
+**`Dockerfile.dev` (Development Environment)**  
+- **Goal**: Speed of coding & rapid iteration.  
+- **Mechanism**: Source code is mounted (not copied) into the container. Full Node.js runtime supports build tools, linters, and debuggers.  
+- **Key Feature**: Hot Reloading — changes on your host are instantly reflected in the container.  
+- **Base Image**: `node:18-alpine` for fast pulls and lockfile compatibility.  
 
-Mechanism: This container creates a mutable environment where source code is mounted rather than copied. It leverages the full Node.js runtime to support build tools, linters, and debuggers.
+**`Dockerfile` (Production Build)**  
+- **Goal**: Performance, security, immutability.  
+- **Mechanism**: Multi‑stage build.  
+  - **Stage 1 (Builder)**: Installs dependencies, compiles React into optimized static assets.  
+  - **Stage 2 (Runner)**: Copies only compiled assets into a lightweight Nginx container.  
+- **Security Benefit**: Node.js/npm removed → smaller attack surface, no runtime exploits.  
+- **Performance**: Nginx excels at serving static files with compression and caching.  
 
-Key Feature (Hot Reloading): Through volume mapping, changes made to files on your host machine are instantly detected inside the container. The React development server automatically recompiles and refreshes the browser, maintaining the "instant feedback" loop developers expect.
+---
 
-Base Image: Uses node:18-alpine to keep the initial pull fast while ensuring compatibility with our package lockfile.
+### 2. Nginx Configuration Strategy
 
-Dockerfile (The Production Build):
+**The SPA Problem**: Single Page Apps (React) handle routing client‑side. Refreshing `/dashboard` would normally cause a 404.  
 
-Goal: Optimization for Performance, Security, and Immutability.
+**The Solution (`nginx-internal.conf`)**:  
+Implements **History API Fallback** — intercepts 404s and serves `index.html`. React Router then renders the correct view seamlessly.
 
-Mechanism (Multi-Stage Build): We employ a two-step build process to ensure zero waste in the final image.
+---
 
-Stage 1 (Builder): Installs all dependencies (including heavy dev-dependencies) and compiles the React code into optimized, minified static HTML/CSS/JS assets.
+## 🚀 How to Run
 
-Stage 2 (Runner): Discards the heavy Node.js runtime entirely. We copy only the compiled assets from Stage 1 into a pristine, lightweight Nginx container.
-
-Security Benefit (Attack Surface Reduction): By removing Node.js, npm, and node_modules from the final image, we eliminate an entire class of potential supply chain vulnerabilities and runtime exploits. The final container cannot execute arbitrary JavaScript on the server side—it can only serve files.
-
-Performance: Nginx is architected specifically for high-concurrency static file serving. It handles gzip/brotli compression and caching headers far more efficiently than a Node.js process could.
-
-2. Nginx Configuration Strategy
-
-The "SPA Problem": Single Page Applications (SPAs) like React handle routing on the client-side. If a user refreshes a page like /dashboard, a standard server looks for a folder named dashboard and returns a 404 error.
-
-The Solution (nginx-internal.conf): Our custom configuration implements the "History API Fallback." It intercepts 404s and internally redirects them back to index.html. This allows React Router to take over, read the URL, and render the correct view without the user ever knowing a redirect happened.
-
-🚀 How to Run
-
-Method A: Traditional (Node.js required)
-
-This method runs the application directly on your host metal. It requires you to manage Node versions manually.
-
-# Install dependencies defined in package.json
+### Method A: Traditional (Node.js required)
+Run directly on your host machine.  
+```bash
+# Install dependencies
 npm install
 
-# Start the local development server at localhost:3000
+# Start local dev server at localhost:3000
 npm start
+```
 
+### Method B: Docker (Recommended)
+Run in an isolated container environment for consistency.
 
-Method B: Docker (Recommended)
-
-This method runs the application in an isolated environment, ensuring that your local tools (or lack thereof) do not affect the application's behavior.
-
-1. Running in Development Mode:
-This command establishes the link between your code editor and the container runtime.
-
-# Build the dev image, tagging it as 'my-app-dev'
+**Development Mode**  
+```bash
+# Build dev image
 docker build -f frontend/Dockerfile.dev -t my-app-dev .
 
-# Run the container with critical flags:
-# -p 3000:3000  : Forward port 3000 so you can see the app in your browser.
-# -v $(pwd)...  : "Volume Mount" - maps your live code folder into the container.
-# -v /app/node...: Prevents the container's node_modules from being overwritten by your host.
-docker run -p 3000:3000 -v $(pwd)/frontend:/app -v /app/node_modules my-app-dev
+# Run with hot reload
+docker run -p 3000:3000 \
+  -v $(pwd)/frontend:/app \
+  -v /app/node_modules \
+  my-app-dev
+```
 
-
-2. Running in Production Mode:
-This simulates exactly how the app will run on a Kubernetes cluster or Cloud VPS. It is the ultimate "truth" test before deployment.
-
-# Build the production image using the multi-stage process
+**Production Mode**  
+```bash
+# Build production image
 docker build -f frontend/Dockerfile -t my-app-prod .
 
-# Run the Nginx container
-# Note: We map to port 80 (standard HTTP) instead of 3000.
+# Run Nginx container (port 80)
 docker run -p 80:80 my-app-prod
+```
 
+---
 
-📂 File Structure Overview
+## 📂 File Structure Overview
+- `frontend/nginx-internal.conf` → Nginx ruleset for SPA routing.  
+- `frontend/Dockerfile.dev` → Mutable dev environment (hot reload).  
+- `frontend/Dockerfile` → Immutable multi‑stage production build.  
 
-frontend/nginx-internal.conf: The Nginx ruleset that enables SPA routing and serves as our entry point configuration.
+---
 
-frontend/Dockerfile.dev: The mutable development configuration file.
+👉 This version keeps the **SecOps narrative** but trims redundancy, adds clear headings, and makes commands copy‑paste friendly.  
 
-frontend/Dockerfile: The immutable, multi-stage production configuration file.
+Would you like me to also add a **“Testing Matrix” table** (Dev vs Prod vs Local Gateway) so contributors can instantly see which file/config applies in each environment?

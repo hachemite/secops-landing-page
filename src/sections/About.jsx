@@ -6,8 +6,20 @@ import aboutImg2 from "../assets/Images/About_us_images/2.webp";
 import aboutImg3 from "../assets/Images/About_us_images/3.webp";
 import aboutImg4 from "../assets/Images/About_us_images/4.webp";
 import aboutImg5 from "../assets/Images/About_us_images/5.webp";
+import aboutImg6 from "../assets/Images/About_us_images/557438579_17940091752071436_6234956126754424450_n.webp";
+import aboutImg7 from "../assets/Images/About_us_images/563351333_17941131735071436_6831811461857987151_n.webp";
+import aboutImg8 from "../assets/Images/About_us_images/1734534244061.jpg";
+import aboutImg9 from "../assets/Images/About_us_images/1745839530906.jpg";
+import aboutImg10 from "../assets/Images/About_us_images/1752128557604.jpg";
 
-const IMAGE_POOL = [aboutImg1, aboutImg2, aboutImg3, aboutImg4, aboutImg5];
+const IMAGE_POOL = [
+
+  aboutImg6,
+  aboutImg7,
+  aboutImg8,
+  aboutImg9,
+  aboutImg10,
+];
 
 const Section = styled.section`
   min-height: 100vh;

@@ -235,7 +235,7 @@ const generateAsciiArt = (width, height, index) => {
   const densityChars = "█▓▒░:. ";
   const techChars = "0110101";
   const matrixChars = "ﾊﾐﾋｰｳｼﾅﾓﾆｻﾜﾂｵﾘｱﾎﾃﾏｹﾒｴｶｷﾑﾕﾗｾﾈｽﾀﾇﾍ";
-  const circuitChars = "|/-\\";
+ // const circuitChars = "|/-\\";
 
   for (let i = 0; i < rows; i++) {
     for (let j = 0; j < cols; j++) {

@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useMemo } from "react";
 import styled from "styled-components";
 
-import aboutImg1 from "../assets/Images/About_us_images/1.webp";
-import aboutImg2 from "../assets/Images/About_us_images/2.webp";
+// import aboutImg1 from "../assets/Images/About_us_images/1.webp";
+// import aboutImg2 from "../assets/Images/About_us_images/2.webp";
 import aboutImg3 from "../assets/Images/About_us_images/3.webp";
 import aboutImg4 from "../assets/Images/About_us_images/4.webp";
 import aboutImg5 from "../assets/Images/About_us_images/5.webp";
